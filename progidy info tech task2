@@ -1,0 +1,28 @@
+!pip install -q pillow matplotlib
+
+from google.colab import files
+from PIL import Image
+import matplotlib.pyplot as plt
+
+print("Upload an image")
+uploaded = files.upload()
+
+img_path = list(uploaded.keys())[0]
+
+img = Image.open(img_path)
+
+translated = img.convert("L").convert("RGB")
+
+plt.figure(figsize=(10,5))
+
+plt.subplot(1,2,1)
+plt.imshow(img)
+plt.title("Input Image")
+plt.axis("off")
+
+plt.subplot(1,2,2)
+plt.imshow(translated)
+plt.title("Translated Image")
+plt.axis("off")
+
+plt.show()
